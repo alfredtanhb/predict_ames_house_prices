@@ -45,18 +45,18 @@ class GetAge(BaseEstimator, TransformerMixin):
     
     def transform(self,X):
         current_year = int(d.datetime.now().year)
+        X['YearBuilt'] = current_year - X.YearBuilt
 
         """TASK: Replace the 'YearBuilt' column values with the calculated age (subtract the 
         current year from the original values).
         """
-        
         return X
 
 def main():
     
     # DATA INPUT
     ############
-    file_path = "./house_prices/train.csv" #TASK: Modify to path of file
+    file_path = "../data/train.csv" #TASK: Modify to path of file
     input_data = file_path# TASK: Read in the input csv file using pandas
     display_df_info("Raw Input", input_data)
 
